@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ThemePlugin</AssemblyName>
+    <RootNamespace>ThemePlugin</RootNamespace>
+    <DebugType>None</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Host contracts are compile-time references only; Simulcast Utility supplies them at runtime. -->
+    <Reference Include="SimulcastUtility.Plugins" HintPath="libs\SimulcastUtility.Plugins.dll" Private="false" />
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions" HintPath="libs\Microsoft.Extensions.Logging.Abstractions.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="ValidateSimulcastUtilitySdk" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)libs\SimulcastUtility.Plugins.dll')" Text="SimulcastUtility.Plugins.dll was not found in ThemePlugin\libs." />
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)libs\Microsoft.Extensions.Logging.Abstractions.dll')" Text="Microsoft.Extensions.Logging.Abstractions.dll was not found in ThemePlugin\libs." />
+  </Target>
+  <Target Name="DeployToSimulcastUtility" AfterTargets="Build">
+    <PropertyGroup>
+      <DefaultPluginDirectory>$(LOCALAPPDATA)\SimulcastUtility\Plugins\$(MSBuildProjectName)</DefaultPluginDirectory>
+    </PropertyGroup>
+    <!-- WPF compiles every theme dictionary into this one DLL, so no loose XAML or dependency is deployed. -->
+    <MakeDir Directories="$(DefaultPluginDirectory)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DefaultPluginDirectory)" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Deployed $(TargetFileName) to $(DefaultPluginDirectory)" />
+  </Target>
+</Project>

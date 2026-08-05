@@ -1,0 +1,6 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Semantic feedback colors remain recognizable across every palette. Theme files override all structural colors. -->
+  <Color x:Key="TransparentColor">#00000000</Color><Color x:Key="SuccessColor">#24A66A</Color><Color x:Key="WarningColor">#D99A20</Color><Color x:Key="InfoColor">#357DE8</Color><Color x:Key="ErrorColor">#D94B5B</Color>
+  <Color x:Key="SuccessButtonBackgroundColor">#258C5C</Color><Color x:Key="SuccessButtonBorderColor">#39AD73</Color><Color x:Key="SuccessButtonHoverColor">#2FA06A</Color><Color x:Key="SuccessButtonHoverBorderColor">#53C489</Color><Color x:Key="SuccessButtonPressedColor">#1D7049</Color><Color x:Key="SuccessButtonFocusBorderColor">#78D9A7</Color>
+  <Color x:Key="DangerButtonBackgroundColor">#B93B49</Color><Color x:Key="DangerButtonBorderColor">#D45360</Color><Color x:Key="DangerButtonHoverColor">#CB4655</Color><Color x:Key="DangerButtonHoverBorderColor">#E36A75</Color><Color x:Key="DangerButtonPressedColor">#962F3B</Color><Color x:Key="DangerButtonFocusBorderColor">#EE8C95</Color>
+</ResourceDictionary>
