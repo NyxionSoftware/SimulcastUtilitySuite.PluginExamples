@@ -1,3 +1,7 @@
+using ExamplePlugin.Metadata;
+using ExamplePlugin.Settings;
+using ExamplePlugin.ViewModels;
+using ExamplePlugin.Views;
 using Microsoft.Extensions.Logging;
 using SimulcastUtility.Plugins.Interfaces;
 using SimulcastUtility.Plugins.Models;
@@ -20,7 +24,7 @@ namespace ExamplePlugin
         private ShowcaseView? _view;
         private bool _enabled;
 
-        public IPluginInfo Info { get; } = new PluginInfo();
+        public IPluginInfo Info { get; } = new ExamplePlugin.Metadata.PluginInfo();
 
         public ExamplePluginSettings PluginSettings { get; } = new();
 

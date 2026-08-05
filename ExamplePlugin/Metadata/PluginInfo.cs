@@ -1,6 +1,6 @@
 using SimulcastUtility.Plugins.Interfaces;
 
-namespace ExamplePlugin
+namespace ExamplePlugin.Metadata
 {
     public sealed class PluginInfo : IPluginInfo
     {

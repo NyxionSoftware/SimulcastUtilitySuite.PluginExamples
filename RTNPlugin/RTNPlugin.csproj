@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>RTNPlugin</AssemblyName>
+    <RootNamespace>RTNPlugin</RootNamespace>
+    <DebugType>None</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Simulcast Utility supplies these contracts at runtime. Never deploy private copies with a plugin. -->
+    <Reference Include="SimulcastUtility.Plugins" HintPath="libs\SimulcastUtility.Plugins.dll" Private="false" />
+    <Reference Include="SimulcastUtility.Application" HintPath="libs\SimulcastUtility.Application.dll" Private="false" />
+    <Reference Include="SimulcastUtility.Core" HintPath="libs\SimulcastUtility.Core.dll" Private="false" />
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions" HintPath="libs\Microsoft.Extensions.Logging.Abstractions.dll" Private="false" />
+    <Reference Include="MahApps.Metro.IconPacks.Core" HintPath="libs\MahApps.Metro.IconPacks.Core.dll" Private="false" />
+    <Reference Include="MahApps.Metro.IconPacks.Material" HintPath="libs\MahApps.Metro.IconPacks.Material.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="ValidateSimulcastUtilitySdk" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)libs\SimulcastUtility.Plugins.dll')" Text="SimulcastUtility.Plugins.dll was not found in RTNPlugin\libs." />
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)libs\SimulcastUtility.Application.dll')" Text="SimulcastUtility.Application.dll was not found in RTNPlugin\libs." />
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)libs\SimulcastUtility.Core.dll')" Text="SimulcastUtility.Core.dll was not found in RTNPlugin\libs." />
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)libs\Microsoft.Extensions.Logging.Abstractions.dll')" Text="Microsoft.Extensions.Logging.Abstractions.dll was not found in RTNPlugin\libs." />
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)libs\MahApps.Metro.IconPacks.Core.dll')" Text="MahApps.Metro.IconPacks.Core.dll was not found in RTNPlugin\libs." />
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)libs\MahApps.Metro.IconPacks.Material.dll')" Text="MahApps.Metro.IconPacks.Material.dll was not found in RTNPlugin\libs." />
+  </Target>
+
+  <Target Name="DeployToSimulcastUtility" AfterTargets="Build">
+    <PropertyGroup>
+      <DefaultPluginDirectory>$(LOCALAPPDATA)\SimulcastUtility\Plugins\$(MSBuildProjectName)</DefaultPluginDirectory>
+    </PropertyGroup>
+    <MakeDir Directories="$(DefaultPluginDirectory)" />
+    <!-- Deploy only the plugin assembly. The repository intentionally emits no PDB or deps file. -->
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DefaultPluginDirectory)" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Deployed $(TargetFileName) to $(DefaultPluginDirectory)" />
+  </Target>
+
+</Project>

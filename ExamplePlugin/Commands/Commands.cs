@@ -1,6 +1,6 @@
 using System.Windows.Input;
 
-namespace ExamplePlugin
+namespace ExamplePlugin.Commands
 {
     public sealed class RelayCommand : ICommand
     {

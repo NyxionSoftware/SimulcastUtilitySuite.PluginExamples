@@ -1,6 +1,6 @@
 using SimulcastUtility.Plugins.Models;
 
-namespace ExamplePlugin
+namespace ExamplePlugin.Settings
 {
     public sealed class ExamplePluginSettings
     {

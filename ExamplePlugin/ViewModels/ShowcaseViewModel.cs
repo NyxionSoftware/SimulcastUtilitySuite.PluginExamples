@@ -1,3 +1,6 @@
+using ExamplePlugin.Commands;
+using ExamplePlugin.Models;
+using ExamplePlugin.Settings;
 using Microsoft.Extensions.Logging;
 using SimulcastUtility.Core.Enums;
 using SimulcastUtility.Core.Models;
@@ -9,7 +12,7 @@ using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
 
-namespace ExamplePlugin
+namespace ExamplePlugin.ViewModels
 {
     public sealed class ShowcaseViewModel : INotifyPropertyChanged, IDisposable
     {
