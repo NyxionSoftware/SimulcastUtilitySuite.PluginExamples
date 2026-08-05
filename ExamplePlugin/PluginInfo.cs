@@ -12,6 +12,6 @@ namespace ExamplePlugin
 
         public Version Version => new(1, 0, 0);
 
-        public string Author => "Nyxion Software";
+        public string Author => "NyxionSoftware";
     }
 }
