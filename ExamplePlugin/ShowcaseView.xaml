@@ -1,0 +1,191 @@
+<UserControl x:Class="ExamplePlugin.ShowcaseView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource WindowBackgroundBrush}"
+             Foreground="{DynamicResource PrimaryTextBrush}"
+             FontFamily="Segoe UI">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/ExamplePlugin;component/Themes/ShowcaseControls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Padding="24,20" Background="{DynamicResource SidebarBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button Width="40" Height="40" Margin="0,0,14,0" Command="{Binding BackCommand}" Style="{DynamicResource IconButtonStyle}" ToolTip="Back">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="16" Text="&#xE72B;" />
+                </Button>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Style="{DynamicResource PageTitleTextStyle}" Text="Plugin API Showcase" />
+                    <TextBlock Margin="0,4,0,0" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Text="{Binding Greeting}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                    <TextBlock HorizontalAlignment="Right" FontSize="10" Foreground="{DynamicResource MutedTextBrush}" Text="SELECTED RECEIVER" />
+                    <TextBlock Margin="0,4,0,0" FontSize="12" Foreground="{DynamicResource PrimaryTextBrush}" Text="{Binding SelectedReceiverText}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" Padding="24,20" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="18" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="18" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Grid.Column="0" Padding="20" Style="{DynamicResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource SectionTitleTextStyle}" Text="Notifications &amp; Modals" />
+                        <TextBlock Margin="0,7,0,16" FontSize="11" Foreground="{DynamicResource MutedTextBrush}" Text="Post through the host notification system or display plugin-owned overlays." TextWrapping="Wrap" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="8" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="8" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Button Grid.Row="0" Grid.Column="0" MinHeight="38" Command="{Binding InformationNotificationCommand}" Content="Information" Style="{DynamicResource SecondaryButtonStyle}" />
+                            <Button Grid.Row="0" Grid.Column="2" MinHeight="38" Command="{Binding SuccessNotificationCommand}" Content="Success" Style="{DynamicResource SuccessButtonStyle}" />
+                            <Button Grid.Row="2" Grid.Column="0" MinHeight="38" Command="{Binding ErrorNotificationCommand}" Content="Error" Style="{DynamicResource DangerButtonStyle}" />
+                            <Button Grid.Row="2" Grid.Column="2" MinHeight="38" Command="{Binding ShowModalCommand}" Content="In-page Modal" Style="{DynamicResource SecondaryButtonStyle}" />
+                            <Button Grid.Row="4" Grid.ColumnSpan="3" MinHeight="42" Command="{Binding ShowHostConfirmationCommand}" Content="Host Confirmation" Style="{DynamicResource PrimaryButtonStyle}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="2" Padding="20" Style="{DynamicResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource SectionTitleTextStyle}" Text="Themes &amp; Main Window" />
+                        <TextBlock Margin="0,7,0,16" FontSize="11" Foreground="{DynamicResource MutedTextBrush}" Text="Override a small color set, apply a full theme, or safely invoke the main window dispatcher." TextWrapping="Wrap" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="8" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="14" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Button Grid.Row="0" Grid.Column="0" MinHeight="38" Command="{Binding ApplyAccentCommand}" Content="Apply 2 Colors" Style="{DynamicResource SecondaryButtonStyle}" />
+                            <Button Grid.Row="0" Grid.Column="2" MinHeight="38" Command="{Binding ApplyThemeCommand}" Content="Apply Full Theme" Style="{DynamicResource PrimaryButtonStyle}" />
+                            <Button Grid.Row="2" Grid.Column="0" MinHeight="38" Command="{Binding ResetThemeCommand}" Content="Reset Theme" Style="{DynamicResource SecondaryButtonStyle}" />
+                            <Button Grid.Row="2" Grid.Column="2" MinHeight="38" Command="{Binding DemonstrateMainWindowCommand}" Content="Change Window Title" Style="{DynamicResource SecondaryButtonStyle}" />
+                            <CheckBox Grid.Row="4" Grid.ColumnSpan="3" HorizontalAlignment="Left" VerticalAlignment="Center" Command="{Binding ToggleWindowChromeCommand}" Content="Use light title bar" IsChecked="{Binding IsLightTitleBar, Mode=OneWay}" Style="{DynamicResource ModernToggleSwitchStyle}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Padding="20" Style="{DynamicResource CardBorderStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="220" />
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Style="{DynamicResource SectionTitleTextStyle}" Text="Safe Receiver Access" />
+                                <TextBlock Margin="0,7,0,0" FontSize="11" Foreground="{DynamicResource MutedTextBrush}" Text="Reads persisted and live receiver state without changing receiver configurations." />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Button Margin="0,0,8,0" Command="{Binding QueryReceiversCommand}" Content="Query Receivers" Style="{DynamicResource SecondaryButtonStyle}" />
+                                <Button Command="{Binding ManageReceiversCommand}" Content="Manage Receivers" Style="{DynamicResource SecondaryButtonStyle}" />
+                            </StackPanel>
+                        </Grid>
+                        <Border Grid.Row="1" Margin="0,15,0,12" Height="1" Background="{DynamicResource BorderBrush}" />
+                        <DataGrid x:Name="ReceiverGrid" Grid.Row="2" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeColumns="False" IsReadOnly="True" ItemsSource="{Binding Receivers}" PreviewMouseRightButtonDown="ReceiverGrid_PreviewMouseRightButtonDown" Style="{DynamicResource PluginDataGridStyle}">
+                            <DataGrid.ContextMenu>
+                                <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}" Style="{DynamicResource ModernContextMenuStyle}">
+                                    <MenuItem Command="{Binding RefreshReceiverCommand}" CommandParameter="{Binding PlacementTarget.SelectedItem, RelativeSource={RelativeSource AncestorType=ContextMenu}}" Header="Refresh Receiver" Style="{DynamicResource ModernMenuItemStyle}" />
+                                </ContextMenu>
+                            </DataGrid.ContextMenu>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Width="1.4*" Binding="{Binding Name}" Header="Receiver" />
+                                <DataGridTextColumn Width="1.2*" Binding="{Binding IpAddress}" Header="IP Address" />
+                                <DataGridTextColumn Width="*" Binding="{Binding ConnectionStatus}" Header="Connection" />
+                                <DataGridTextColumn Width="*" Binding="{Binding ActivityStatus}" Header="Activity" />
+                                <DataGridTextColumn Width="*" Binding="{Binding Channel}" Header="Channel" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="4" Grid.Column="0" Padding="20" Style="{DynamicResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource SectionTitleTextStyle}" Text="Asynchronous Work" />
+                        <TextBlock Margin="0,7,0,16" FontSize="11" Foreground="{DynamicResource MutedTextBrush}" Text="Runs cancellable work without blocking the WPF dispatcher." />
+                        <ProgressBar Maximum="100" Style="{StaticResource ShowcaseProgressBarStyle}" Value="{Binding TaskProgress, Mode=OneWay}" />
+                        <StackPanel Margin="0,14,0,0" Orientation="Horizontal">
+                            <Button Margin="0,0,8,0" Command="{Binding RunTaskCommand}" Content="Run Async Task" Style="{DynamicResource PrimaryButtonStyle}" />
+                            <Button Command="{Binding CancelTaskCommand}" Content="Cancel" Style="{DynamicResource SecondaryButtonStyle}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="4" Grid.Column="2" Padding="20" Style="{DynamicResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource SectionTitleTextStyle}" Text="Plugin Data Store" />
+                        <TextBlock Margin="0,7,0,16" FontSize="11" Foreground="{DynamicResource MutedTextBrush}" Text="Persists isolated plugin data through IPluginDataStore." />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Margin="0,0,8,0" Command="{Binding SaveDataCommand}" Content="Increment &amp; Save" Style="{DynamicResource PrimaryButtonStyle}" />
+                            <Button Command="{Binding ReadDataCommand}" Content="Read Saved Value" Style="{DynamicResource SecondaryButtonStyle}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Padding="24,14" Background="{DynamicResource SidebarBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0">
+            <Grid>
+                <TextBlock VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Text="{Binding ActivityText}" />
+                <Button HorizontalAlignment="Right" Command="{Binding BackCommand}" Content="Back to Simulcast Utility" Style="{DynamicResource SecondaryButtonStyle}" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.RowSpan="3" Panel.ZIndex="200" Background="#99000000" Visibility="{Binding ModalVisibility}">
+            <Border Width="440" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24" Style="{DynamicResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Style="{DynamicResource SectionTitleTextStyle}" Text="{Binding ModalTitle}" />
+                    <TextBlock Margin="0,12,0,22" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" Text="{Binding ModalMessage}" TextWrapping="Wrap" />
+                    <Button HorizontalAlignment="Right" Command="{Binding CloseModalCommand}" Content="Close" Style="{DynamicResource PrimaryButtonStyle}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+    </Grid>
+</UserControl>

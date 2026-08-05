@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- Example repositories distribute plugin assemblies only. Debug symbols are never generated or exported. -->
+    <DebugType>None</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+</Project>

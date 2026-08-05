@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ExamplePlugin</AssemblyName>
+    <RootNamespace>ExamplePlugin</RootNamespace>
+    <DebugType>None</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Host contracts are supplied by Simulcast Utility at runtime and must not be copied into the plugin folder. -->
+    <Reference Include="SimulcastUtility.Plugins" HintPath="libs\SimulcastUtility.Plugins.dll" Private="false" />
+    <Reference Include="SimulcastUtility.Application" HintPath="libs\SimulcastUtility.Application.dll" Private="false" />
+    <Reference Include="SimulcastUtility.Core" HintPath="libs\SimulcastUtility.Core.dll" Private="false" />
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions" HintPath="libs\Microsoft.Extensions.Logging.Abstractions.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="ValidateSimulcastUtilitySdk" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)libs\SimulcastUtility.Plugins.dll')" Text="The Simulcast Utility contract assemblies were not found in ExamplePlugin\libs." />
+	<Error Condition="!Exists('$(MSBuildThisFileDirectory)libs\SimulcastUtility.Application.dll')" Text="The Simulcast Utility contract assemblies were not found in ExamplePlugin\libs." />
+	<Error Condition="!Exists('$(MSBuildThisFileDirectory)libs\SimulcastUtility.Core.dll')" Text="The Simulcast Utility contract assemblies were not found in ExamplePlugin\libs." />
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)libs\Microsoft.Extensions.Logging.Abstractions.dll')" Text="Microsoft.Extensions.Logging.Abstractions.dll was not found in ExamplePlugin\libs." />
+  </Target>
+
+  <Target Name="DeployToSimulcastUtility" AfterTargets="Build">
+    <PropertyGroup>
+      <!-- Keep deployment local to this project so future example plugins can use their own folder names. -->
+      <DefaultPluginDirectory>$(LOCALAPPDATA)\SimulcastUtility\Plugins\$(MSBuildProjectName)</DefaultPluginDirectory>
+    </PropertyGroup>
+    <MakeDir Directories="$(DefaultPluginDirectory)" />
+    <!-- The host supplies contracts and dependencies. Deploy only the plugin assembly, never PDB files. -->
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DefaultPluginDirectory)" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Deployed $(TargetFileName) to $(DefaultPluginDirectory)" />
+  </Target>
+
+</Project>
