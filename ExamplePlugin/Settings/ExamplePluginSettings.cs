@@ -16,9 +16,6 @@ namespace ExamplePlugin.Settings
         [PluginSetting("Confirm Receiver Refresh", "Ask for confirmation before refreshing the selected receiver.", PluginSettingControlType.Checkbox, Group = "Behavior", Order = 1)]
         public bool ConfirmReceiverRefresh { get; set; } = true;
 
-        [PluginSetting("Notification Types", "Select the notification examples exposed on the showcase page.", PluginSettingControlType.MultiCheckbox, Group = "Controls", Order = 0)]
-        public List<string> NotificationTypes { get; set; } = new() { "Information", "Success", "Error" };
-
         [PluginSetting("Preferred Accent", "Select the accent used by the color preview action.", PluginSettingControlType.Dropdown, Group = "Appearance", Order = 0)]
         public string PreferredAccent { get; set; } = "Ocean";
 

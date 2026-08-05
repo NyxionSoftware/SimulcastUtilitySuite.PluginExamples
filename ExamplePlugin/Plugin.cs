@@ -92,7 +92,6 @@ namespace ExamplePlugin
         {
             return settingKey switch
             {
-                nameof(ExamplePluginSettings.NotificationTypes) => CreateOptions("Information", "Success", "Error"),
                 nameof(ExamplePluginSettings.PreferredAccent) => CreateOptions("Ocean", "Sunset"),
                 nameof(ExamplePluginSettings.EnabledDemonstrations) => CreateOptions("Notifications", "Receiver Query", "Async Task", "Data Store", "Modal", "Themes", "Main Window"),
                 _ => Array.Empty<PluginSettingOption>()
@@ -176,6 +175,8 @@ namespace ExamplePlugin
                 _viewModel.BackRequested -= ViewModelBackRequested;
                 _viewModel.Dispose();
             }
+
+            _view?.CloseSettingsModal();
 
             _lifetimeCancellation?.Cancel();
             _lifetimeCancellation?.Dispose();

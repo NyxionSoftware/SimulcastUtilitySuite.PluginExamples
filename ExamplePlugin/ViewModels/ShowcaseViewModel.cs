@@ -9,6 +9,7 @@ using SimulcastUtility.Plugins.Models;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Input;
 
@@ -40,6 +41,8 @@ namespace ExamplePlugin.ViewModels
         public event EventHandler? BackRequested;
 
         public ObservableCollection<ReceiverSummary> Receivers { get; } = new();
+
+        public ExamplePluginSettings PluginSettings => _settings;
 
         public string Greeting => $"Welcome, {_settings.DisplayName}";
 
@@ -87,6 +90,24 @@ namespace ExamplePlugin.ViewModels
         }
 
         public Visibility ModalVisibility => IsModalVisible ? Visibility.Visible : Visibility.Collapsed;
+
+        public Visibility NotificationCardVisibility => IsAnyDemonstrationEnabled("Notifications", "Modal");
+
+        public Visibility NotificationsVisibility => IsDemonstrationEnabled("Notifications");
+
+        public Visibility ModalDemonstrationVisibility => IsDemonstrationEnabled("Modal");
+
+        public Visibility ThemeCardVisibility => IsAnyDemonstrationEnabled("Themes", "Main Window");
+
+        public Visibility ThemesVisibility => IsDemonstrationEnabled("Themes");
+
+        public Visibility MainWindowVisibility => IsDemonstrationEnabled("Main Window");
+
+        public Visibility ReceiverQueryVisibility => IsDemonstrationEnabled("Receiver Query");
+
+        public Visibility AsyncTaskVisibility => IsDemonstrationEnabled("Async Task");
+
+        public Visibility DataStoreVisibility => IsDemonstrationEnabled("Data Store");
 
         public string ModalTitle
         {
@@ -176,6 +197,40 @@ namespace ExamplePlugin.ViewModels
         public void RefreshSettings()
         {
             OnPropertyChanged(nameof(Greeting));
+            OnPropertyChanged(nameof(NotificationCardVisibility));
+            OnPropertyChanged(nameof(NotificationsVisibility));
+            OnPropertyChanged(nameof(ModalDemonstrationVisibility));
+            OnPropertyChanged(nameof(ThemeCardVisibility));
+            OnPropertyChanged(nameof(ThemesVisibility));
+            OnPropertyChanged(nameof(MainWindowVisibility));
+            OnPropertyChanged(nameof(ReceiverQueryVisibility));
+            OnPropertyChanged(nameof(AsyncTaskVisibility));
+            OnPropertyChanged(nameof(DataStoreVisibility));
+        }
+
+        public async Task SaveSettingsAsync(CancellationToken cancellationToken = default)
+        {
+            // These names intentionally match PluginManager's setting-* convention so both settings surfaces
+            // read and write the same persisted values.
+            await _context.DataStore.WriteAsync("setting-DisplayName", JsonSerializer.SerializeToElement(_settings.DisplayName), cancellationToken);
+            await _context.DataStore.WriteAsync("setting-SampleNumber", JsonSerializer.SerializeToElement(_settings.SampleNumber), cancellationToken);
+            await _context.DataStore.WriteAsync("setting-EnableGreeting", JsonSerializer.SerializeToElement(_settings.EnableGreeting), cancellationToken);
+            await _context.DataStore.WriteAsync("setting-ConfirmReceiverRefresh", JsonSerializer.SerializeToElement(_settings.ConfirmReceiverRefresh), cancellationToken);
+            await _context.DataStore.WriteAsync("setting-PreferredAccent", JsonSerializer.SerializeToElement(_settings.PreferredAccent), cancellationToken);
+            await _context.DataStore.WriteAsync("setting-EnabledDemonstrations", JsonSerializer.SerializeToElement(_settings.EnabledDemonstrations), cancellationToken);
+            RefreshSettings();
+            _context.Logger.LogInformation("Saved Plugin API Showcase settings from the plugin-owned modal");
+            await ShowNotificationAsync("Plugin settings saved", "The Plugin API Showcase settings were updated.", PluginNotificationSeverity.Success);
+        }
+
+        private Visibility IsDemonstrationEnabled(string demonstration)
+        {
+            return _settings.EnabledDemonstrations.Contains(demonstration, StringComparer.OrdinalIgnoreCase) ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private Visibility IsAnyDemonstrationEnabled(params string[] demonstrations)
+        {
+            return demonstrations.Any(demonstration => _settings.EnabledDemonstrations.Contains(demonstration, StringComparer.OrdinalIgnoreCase)) ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private AsyncRelayCommand CreateAsyncCommand(Func<CancellationToken, Task> execute, Func<bool>? canExecute = null)
