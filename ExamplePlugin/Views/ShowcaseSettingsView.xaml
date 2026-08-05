@@ -1,0 +1,43 @@
+<UserControl x:Class="ExamplePlugin.Views.ShowcaseSettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             PreviewKeyDown="View_PreviewKeyDown">
+    <Grid Background="#99000000">
+        <Border Width="620" MaxHeight="720" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24" Style="{DynamicResource CardBorderStyle}">
+            <Grid>
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <StackPanel Margin="0,0,0,18">
+                    <TextBlock Style="{DynamicResource SectionTitleTextStyle}" Text="Plugin API Showcase Settings" />
+                    <TextBlock Margin="0,5,0,0" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" Text="Configure this plugin. Changes apply immediately after saving." />
+                </StackPanel>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- Manage Plugins orders settings by Group, then by the attribute's Order value. -->
+                        <Border Margin="0,0,0,12" Padding="14" Background="{DynamicResource InputBackgroundBrush}" CornerRadius="8">
+                            <StackPanel><TextBlock FontWeight="SemiBold" Text="Preferred Accent" /><TextBlock Margin="0,4,0,10" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Text="Select the accent used by the color preview action." /><ComboBox x:Name="AccentComboBox" Style="{DynamicResource ModernComboBoxStyle}"><ComboBoxItem Content="Ocean" /><ComboBoxItem Content="Sunset" /></ComboBox></StackPanel>
+                        </Border>
+                        <Border Margin="0,0,0,12" Padding="14" Background="{DynamicResource InputBackgroundBrush}" CornerRadius="8">
+                            <StackPanel><TextBlock FontWeight="SemiBold" Text="Enable Greeting" /><TextBlock Margin="0,4,0,10" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Text="Controls whether the plugin posts a greeting when enabled." /><CheckBox x:Name="EnableGreetingCheckBox" Content="Enabled" Style="{DynamicResource ModernToggleSwitchStyle}" /></StackPanel>
+                        </Border>
+                        <Border Margin="0,0,0,12" Padding="14" Background="{DynamicResource InputBackgroundBrush}" CornerRadius="8">
+                            <StackPanel><TextBlock FontWeight="SemiBold" Text="Confirm Receiver Refresh" /><TextBlock Margin="0,4,0,10" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Text="Ask for confirmation before refreshing a receiver." /><CheckBox x:Name="ConfirmRefreshCheckBox" Content="Enabled" Style="{DynamicResource ModernCheckBoxStyle}" /></StackPanel>
+                        </Border>
+                        <Border Margin="0,0,0,12" Padding="14" Background="{DynamicResource InputBackgroundBrush}" CornerRadius="8">
+                            <StackPanel><TextBlock FontWeight="SemiBold" Text="Enabled Demonstrations" /><TextBlock Margin="0,4,0,10" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Text="Choose the demonstrations represented by this example setting." /><WrapPanel x:Name="DemonstrationsPanel" /></StackPanel>
+                        </Border>
+                        <Border Margin="0,0,0,12" Padding="14" Background="{DynamicResource InputBackgroundBrush}" CornerRadius="8">
+                            <StackPanel><TextBlock FontWeight="SemiBold" Text="Display Name" /><TextBlock Margin="0,4,0,10" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Text="Text displayed on the showcase page." /><TextBox x:Name="DisplayNameTextBox" Style="{DynamicResource ModernTextBoxStyle}" /></StackPanel>
+                        </Border>
+                        <Border Margin="0,0,0,12" Padding="14" Background="{DynamicResource InputBackgroundBrush}" CornerRadius="8">
+                            <StackPanel><TextBlock FontWeight="SemiBold" Text="Sample Number" /><TextBlock Margin="0,4,0,10" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Text="Demonstrates a numeric plugin setting." /><TextBox x:Name="SampleNumberTextBox" Style="{DynamicResource ModernTextBoxStyle}" PreviewTextInput="SampleNumberTextBox_PreviewTextInput" /></StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+                <StackPanel Grid.Row="2" Margin="0,18,0,0" HorizontalAlignment="Right" Orientation="Horizontal">
+                    <Button Margin="0,0,10,0" Click="CancelButton_Click" Content="Cancel" Style="{DynamicResource SecondaryButtonStyle}" />
+                    <Button Click="SaveButton_Click" Content="Save Settings" Style="{DynamicResource PrimaryButtonStyle}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
