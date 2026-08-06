@@ -15,6 +15,10 @@
     <Reference Include="SimulcastUtility.Plugins" HintPath="libs\SimulcastUtility.Plugins.dll" Private="false" />
     <Reference Include="Microsoft.Extensions.Logging.Abstractions" HintPath="libs\Microsoft.Extensions.Logging.Abstractions.dll" Private="false" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- Theme logos are embedded so the host can resolve them through plugin component pack URIs. -->
+    <Resource Include="Assets\Logos\*.ico" />
+  </ItemGroup>
   <Target Name="ValidateSimulcastUtilitySdk" BeforeTargets="ResolveReferences">
     <Error Condition="!Exists('$(MSBuildThisFileDirectory)libs\SimulcastUtility.Plugins.dll')" Text="SimulcastUtility.Plugins.dll was not found in ThemePlugin\libs." />
     <Error Condition="!Exists('$(MSBuildThisFileDirectory)libs\Microsoft.Extensions.Logging.Abstractions.dll')" Text="Microsoft.Extensions.Logging.Abstractions.dll was not found in ThemePlugin\libs." />

@@ -3,6 +3,8 @@ using SimulcastUtility.Plugins.Interfaces;
 using SimulcastUtility.Plugins.Models;
 using ThemePlugin.Metadata;
 using ThemePlugin.Settings;
+using ThemePlugin.Views;
+using System.Windows;
 
 namespace ThemePlugin
 {
@@ -10,7 +12,7 @@ namespace ThemePlugin
     /// Demonstrates application-wide dynamic resource theming. The plugin applies one complete dictionary at a
     /// time and always removes it during disable, allowing the collectible plugin assembly to unload cleanly.
     /// </summary>
-    public sealed class Plugin : ISimulcastPlugin, IPluginSettingsProvider
+    public sealed class Plugin : ISimulcastPlugin, IPluginSettingsProvider, IPluginSettingPreviewProvider
     {
         private static readonly IReadOnlyDictionary<string, ThemeDefinition> Themes = CreateThemes();
         private readonly ThemePluginSettings _settings = new();
@@ -35,6 +37,7 @@ namespace ThemePlugin
 
             // Removing the dictionary also restores the host's original title-bar mode and prevents stale brushes.
             await _context.ThemeManager.RemoveResourceDictionaryAsync(Info.PluginIdentifier, cancellationToken);
+            await _context.BrandingManager.RemoveApplicationLogoAsync(Info.PluginIdentifier, cancellationToken);
             _context.Logger.LogInformation("Theme Collection removed its application resources");
         }
 
@@ -50,6 +53,19 @@ namespace ThemePlugin
             return settingKey == nameof(ThemePluginSettings.ApplicationTheme) ? ApplySelectedThemeAsync(cancellationToken) : Task.CompletedTask;
         }
 
+        public Task<FrameworkElement?> CreateSettingPreviewAsync(string settingKey, string selectedValue, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            if (settingKey != nameof(ThemePluginSettings.ApplicationTheme))
+                return Task.FromResult<FrameworkElement?>(null);
+
+            ThemeDefinition selectedTheme = Themes.GetValueOrDefault(selectedValue) ?? Themes["Default"];
+            Uri? resourceUri = selectedTheme.ResourceName is null ? null : new Uri($"/ThemePlugin;component/Themes/{selectedTheme.ResourceName}.xaml", UriKind.Relative);
+            FrameworkElement preview = new ThemePreviewView(selectedTheme.DisplayName, resourceUri);
+            return Task.FromResult<FrameworkElement?>(preview);
+        }
+
         private async Task ApplySelectedThemeAsync(CancellationToken cancellationToken)
         {
             IPluginContext context = _context ?? throw new InvalidOperationException("The Theme Collection has not been initialized.");
@@ -59,6 +75,7 @@ namespace ThemePlugin
             {
                 // Default means no plugin override. This is safer than trying to duplicate the host's default values.
                 await context.ThemeManager.RemoveResourceDictionaryAsync(Info.PluginIdentifier, cancellationToken);
+                await context.BrandingManager.RemoveApplicationLogoAsync(Info.PluginIdentifier, cancellationToken);
                 context.Logger.LogInformation("Restored the default Simulcast Utility theme");
                 return;
             }
@@ -66,31 +83,43 @@ namespace ThemePlugin
             Uri resourceUri = new($"/ThemePlugin;component/Themes/{selectedTheme.ResourceName}.xaml", UriKind.Relative);
             await context.ThemeManager.ApplyResourceDictionaryAsync(Info.PluginIdentifier, resourceUri, cancellationToken);
             await context.ThemeManager.SetWindowChromeModeAsync(Info.PluginIdentifier, selectedTheme.ChromeMode, cancellationToken);
+
+            // Theme-specific logo assets are optional. Until variants are added, the host's original logo remains active.
+            if (selectedTheme.LogoResourceName is null)
+                await context.BrandingManager.RemoveApplicationLogoAsync(Info.PluginIdentifier, cancellationToken);
+            else
+                await context.BrandingManager.SetApplicationLogoAsync(Info.PluginIdentifier, CreateLogoUri(selectedTheme.LogoResourceName), cancellationToken);
+
             context.Logger.LogInformation("Applied theme {ThemeName} with {ChromeMode} title-bar chrome", selectedTheme.DisplayName, selectedTheme.ChromeMode);
+        }
+
+        private static Uri CreateLogoUri(string resourceName)
+        {
+            return new Uri($"/ThemePlugin;component/Assets/Logos/{resourceName}", UriKind.Relative);
         }
 
         private static IReadOnlyDictionary<string, ThemeDefinition> CreateThemes()
         {
             return new Dictionary<string, ThemeDefinition>(StringComparer.OrdinalIgnoreCase)
             {
-                ["Default"] = new("Default (Simulcast Purple)", null, PluginWindowChromeMode.Dark),
-                ["DefaultRed"] = new("Default Red", "DefaultRed", PluginWindowChromeMode.Dark),
-                ["DefaultBlue"] = new("Default Blue", "DefaultBlue", PluginWindowChromeMode.Dark),
-                ["DefaultGreen"] = new("Default Green", "DefaultGreen", PluginWindowChromeMode.Dark),
-                ["DefaultYellow"] = new("Default Yellow", "DefaultYellow", PluginWindowChromeMode.Dark),
-                ["DefaultOrange"] = new("Default Orange", "DefaultOrange", PluginWindowChromeMode.Dark),
-                ["MidnightBlue"] = new("Midnight Blue", "MidnightBlue", PluginWindowChromeMode.Dark),
-                ["EmeraldNight"] = new("Emerald Night", "EmeraldNight", PluginWindowChromeMode.Dark),
-                ["CrimsonNoir"] = new("Crimson Noir", "CrimsonNoir", PluginWindowChromeMode.Dark),
-                ["AmberGraphite"] = new("Amber Graphite", "AmberGraphite", PluginWindowChromeMode.Dark),
-                ["ArcticBlue"] = new("Arctic Blue", "ArcticBlue", PluginWindowChromeMode.Light),
-                ["MintPaper"] = new("Mint Paper", "MintPaper", PluginWindowChromeMode.Light),
-                ["RoseQuartz"] = new("Rose Quartz", "RoseQuartz", PluginWindowChromeMode.Light),
-                ["GoldenSand"] = new("Golden Sand", "GoldenSand", PluginWindowChromeMode.Light),
-                ["LavenderMist"] = new("Lavender Mist", "LavenderMist", PluginWindowChromeMode.Light)
+                ["Default"] = new("Default (Simulcast Purple)", null, PluginWindowChromeMode.Dark, null),
+                ["DefaultRed"] = new("Default Red", "DefaultRed", PluginWindowChromeMode.Dark, "DefaultRed.ico"),
+                ["DefaultBlue"] = new("Default Blue", "DefaultBlue", PluginWindowChromeMode.Dark, "DefaultBlue.ico"),
+                ["DefaultGreen"] = new("Default Green", "DefaultGreen", PluginWindowChromeMode.Dark, "DefaultGreen.ico"),
+                ["DefaultYellow"] = new("Default Yellow", "DefaultYellow", PluginWindowChromeMode.Dark, "DefaultYellow.ico"),
+                ["DefaultOrange"] = new("Default Orange", "DefaultOrange", PluginWindowChromeMode.Dark, "DefaultOrange.ico"),
+                ["MidnightBlue"] = new("Midnight Blue", "MidnightBlue", PluginWindowChromeMode.Dark, "MidnightBlue.ico"),
+                ["EmeraldNight"] = new("Emerald Night", "EmeraldNight", PluginWindowChromeMode.Dark, "EmeraldNight.ico"),
+                ["CrimsonNoir"] = new("Crimson Noir", "CrimsonNoir", PluginWindowChromeMode.Dark, "CrimsonNoir.ico"),
+                ["AmberGraphite"] = new("Amber Graphite", "AmberGraphite", PluginWindowChromeMode.Dark, "AmberGraphite.ico"),
+                ["ArcticBlue"] = new("Arctic Blue", "ArcticBlue", PluginWindowChromeMode.Light, "ArcticBlue.ico"),
+                ["MintPaper"] = new("Mint Paper", "MintPaper", PluginWindowChromeMode.Light, "MintPaper.ico"),
+                ["RoseQuartz"] = new("Rose Quartz", "RoseQuartz", PluginWindowChromeMode.Light, "RoseQuartz.ico"),
+                ["GoldenSand"] = new("Golden Sand", "GoldenSand", PluginWindowChromeMode.Light, "GoldenSand.ico"),
+                ["LavenderMist"] = new("Lavender Mist", "LavenderMist", PluginWindowChromeMode.Light, "LavenderMist.ico")
             };
         }
 
-        private sealed record ThemeDefinition(string DisplayName, string? ResourceName, PluginWindowChromeMode ChromeMode);
+        private sealed record ThemeDefinition(string DisplayName, string? ResourceName, PluginWindowChromeMode ChromeMode, string? LogoResourceName = null);
     }
 }
