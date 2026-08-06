@@ -101,12 +101,15 @@
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="14" />
                                 <RowDefinition Height="Auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
                             <Button Grid.Row="0" Grid.Column="0" MinHeight="38" Command="{Binding ApplyAccentCommand}" Content="Apply 2 Colors" Style="{DynamicResource SecondaryButtonStyle}" Visibility="{Binding ThemesVisibility}" />
                             <Button Grid.Row="0" Grid.Column="2" MinHeight="38" Command="{Binding ApplyThemeCommand}" Content="Apply Full Theme" Style="{DynamicResource PrimaryButtonStyle}" Visibility="{Binding ThemesVisibility}" />
                             <Button Grid.Row="2" Grid.Column="0" MinHeight="38" Command="{Binding ResetThemeCommand}" Content="Reset Theme" Style="{DynamicResource SecondaryButtonStyle}" Visibility="{Binding ThemesVisibility}" />
                             <Button Grid.Row="2" Grid.Column="2" MinHeight="38" Command="{Binding DemonstrateMainWindowCommand}" Content="Change Window Title" Style="{DynamicResource SecondaryButtonStyle}" Visibility="{Binding MainWindowVisibility}" />
                             <CheckBox Grid.Row="4" Grid.ColumnSpan="3" HorizontalAlignment="Left" VerticalAlignment="Center" Command="{Binding ToggleWindowChromeCommand}" Content="Use light title bar" IsChecked="{Binding IsLightTitleBar, Mode=OneWay}" Style="{DynamicResource ModernToggleSwitchStyle}" Visibility="{Binding MainWindowVisibility}" />
+                            <Button Grid.Row="6" Grid.ColumnSpan="3" MinHeight="38" Command="{Binding ToggleCustomLogoCommand}" Content="Toggle Custom Icon" Style="{DynamicResource SecondaryButtonStyle}" Visibility="{Binding MainWindowVisibility}" />
                         </Grid>
                     </StackPanel>
                 </Border>

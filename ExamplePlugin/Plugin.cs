@@ -72,8 +72,9 @@ namespace ExamplePlugin
             GetContext().Logger.LogInformation("Plugin API Showcase is disabling");
             _lifetimeCancellation?.Cancel();
 
-            // Theme resources are host-owned after application and must be explicitly released.
+            // Theme and branding resources are host-owned after application and must be explicitly released.
             await GetContext().ThemeManager.RemoveResourceDictionaryAsync(Info.PluginIdentifier, cancellationToken);
+            await GetContext().BrandingManager.RemoveApplicationLogoAsync(Info.PluginIdentifier, cancellationToken);
             await GetContext().UiManager.InvokeOnMainWindowAsync(Info.PluginIdentifier, _ => CleanupUi(), cancellationToken);
             _enabled = false;
             GetContext().Logger.LogInformation("Plugin API Showcase disabled cleanly");

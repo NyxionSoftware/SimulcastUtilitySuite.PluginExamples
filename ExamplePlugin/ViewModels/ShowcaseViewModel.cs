@@ -35,6 +35,7 @@ namespace ExamplePlugin.ViewModels
         private string _modalMessage = string.Empty;
         private bool _disposed;
         private bool _isLightTitleBar;
+        private bool _isCustomLogoEnabled;
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -159,10 +160,18 @@ namespace ExamplePlugin.ViewModels
 
         public AsyncRelayCommand ToggleWindowChromeCommand { get; }
 
+        public AsyncRelayCommand ToggleCustomLogoCommand { get; }
+
         public bool IsLightTitleBar
         {
             get => _isLightTitleBar;
             private set => SetProperty(ref _isLightTitleBar, value);
+        }
+
+        public bool IsCustomLogoEnabled
+        {
+            get => _isCustomLogoEnabled;
+            private set => SetProperty(ref _isCustomLogoEnabled, value);
         }
 
         public ShowcaseViewModel(IPluginContext context, Guid pluginIdentifier, ExamplePluginSettings settings, CancellationToken lifetimeCancellationToken)
@@ -190,6 +199,7 @@ namespace ExamplePlugin.ViewModels
             ManageReceiversCommand = CreateAsyncCommand(token => _context.ApplicationDispatcher.DispatchAsync(new PluginApplicationCommand("manage-receivers", new Dictionary<string, string?>()), token));
             DemonstrateMainWindowCommand = CreateAsyncCommand(DemonstrateMainWindowAsync);
             ToggleWindowChromeCommand = CreateAsyncCommand(ToggleWindowChromeAsync);
+            ToggleCustomLogoCommand = CreateAsyncCommand(ToggleCustomLogoAsync);
             _context.ReceiverManager.SelectedReceiverChanged += SelectedReceiverChanged;
             UpdateSelectedReceiver();
         }
@@ -438,6 +448,23 @@ namespace ExamplePlugin.ViewModels
             await _context.ThemeManager.SetWindowChromeModeAsync(_pluginIdentifier, requestedMode, cancellationToken);
             IsLightTitleBar = requestedMode == PluginWindowChromeMode.Light;
             _context.Logger.LogInformation("Set the application title bar to {WindowChromeMode}", requestedMode);
+        }
+
+        private async Task ToggleCustomLogoAsync(CancellationToken cancellationToken)
+        {
+            if (IsCustomLogoEnabled)
+            {
+                await _context.BrandingManager.RemoveApplicationLogoAsync(_pluginIdentifier, cancellationToken);
+                IsCustomLogoEnabled = false;
+                _context.Logger.LogInformation("Restored the host application logo");
+                return;
+            }
+
+            // Pack URIs let the host load an image compiled into the plugin without relying on loose files.
+            Uri logoUri = new("/ExamplePlugin;component/Assets/ShowcaseLogo.ico", UriKind.Relative);
+            await _context.BrandingManager.SetApplicationLogoAsync(_pluginIdentifier, logoUri, cancellationToken);
+            IsCustomLogoEnabled = true;
+            _context.Logger.LogInformation("Applied the Plugin API Showcase application logo");
         }
 
         private void ShowModal(string title, string message)

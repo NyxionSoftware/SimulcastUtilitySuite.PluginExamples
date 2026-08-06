@@ -22,6 +22,11 @@
     <Reference Include="MahApps.Metro.IconPacks.Material" HintPath="libs\MahApps.Metro.IconPacks.Material.dll" Private="false" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Branding images must be WPF resources so pack://application component URIs can resolve them from the plugin assembly. -->
+    <Resource Include="Assets\ShowcaseLogo.ico" />
+  </ItemGroup>
+
   <Target Name="ValidateSimulcastUtilitySdk" BeforeTargets="ResolveReferences">
     <Error Condition="!Exists('$(MSBuildThisFileDirectory)libs\SimulcastUtility.Plugins.dll')" Text="The Simulcast Utility contract assemblies were not found in ExamplePlugin\libs." />
 	<Error Condition="!Exists('$(MSBuildThisFileDirectory)libs\SimulcastUtility.Application.dll')" Text="The Simulcast Utility contract assemblies were not found in ExamplePlugin\libs." />
